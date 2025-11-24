@@ -83,7 +83,12 @@ int main() {
             case 1: {
                 std::cout << "\n--- Insertar persona ---\n";
                 Persona* nueva = createPersona();
-                tree.insert(nueva->DNI, nueva);
+
+                {
+                    utils::ScopeTimer timer("Insertar persona");
+                    tree.insert(nueva->DNI, nueva);
+                }
+                
                 std::cout << "Persona insertada correctamente.\n";
                 dataChanged = true;
                 break;
@@ -94,7 +99,10 @@ int main() {
                 std::cout << "Ingrese DNI a buscar: "; std::cin >> dni;
 
                 Persona* encontrada = tree.search(dni);
-                if (encontrada) displayPersona(encontrada);
+                if (encontrada) {
+                    utils::ScopeTimer timer("Encontrar persona");
+                    displayPersona(encontrada);
+                }
                 else std::cout << "No existe persona con ese DNI.\n";
 
                 break;
@@ -104,8 +112,12 @@ int main() {
                 int dni;
                 std::cout << "Ingrese DNI a eliminar: "; std::cin >> dni;
 
-                tree.deleteKey(dni);
-                std::cout << "Eliminación realizada.\n";
+                {
+                    utils::ScopeTimer timer("Eliminar persona");
+                    tree.deleteKey(dni);
+                }
+
+                std::cout << "Persona eliminada.\n";
                 dataChanged = true;
                 break;
             }
